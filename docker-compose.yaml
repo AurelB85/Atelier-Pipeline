@@ -1,8 +1,7 @@
 services:
-
-########################
-# POSTGRES
-########################
+  ########################
+  # POSTGRES
+  ########################
   postgres:
     image: pgvector/pgvector:pg13
     container_name: postgres
@@ -11,7 +10,7 @@ services:
       POSTGRES_PASSWORD: airflow
       POSTGRES_DB: airflow
     ports:
-      - "5433:5432"
+      - "5435:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -19,9 +18,9 @@ services:
       interval: 5s
       retries: 5
 
-########################
-# AIRFLOW INIT
-########################
+  ########################
+  # AIRFLOW INIT
+  ########################
   airflow-init:
     image: apache/airflow:2.7.3
     container_name: airflow-init
@@ -44,9 +43,9 @@ services:
       --role Admin
       --email admin@example.com"
 
-########################
-# AIRFLOW WEBSERVER
-########################
+  ########################
+  # AIRFLOW WEBSERVER
+  ########################
   airflow-webserver:
     image: apache/airflow:2.7.3
     container_name: airflow-webserver
@@ -59,12 +58,12 @@ services:
       - ./airflow/dags:/opt/airflow/dags
       - ./src:/opt/airflow/src
     ports:
-      - "8080:8080"
+      - "8082:8080"
     command: webserver
 
-########################
-# AIRFLOW SCHEDULER
-########################
+  ########################
+  # AIRFLOW SCHEDULER
+  ########################
   airflow-scheduler:
     image: apache/airflow:2.7.3
     container_name: airflow-scheduler
@@ -78,9 +77,9 @@ services:
       - ./src:/opt/airflow/src
     command: scheduler
 
-########################
-# KAFKA (KRaft)
-########################
+  ########################
+  # KAFKA (KRaft)
+  ########################
   kafka:
     image: confluentinc/cp-kafka:7.5.0
     container_name: kafka
@@ -100,9 +99,9 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
 
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-########################
-# SPARK MASTER (Spark 3.5)
-########################
+  ########################
+  # SPARK MASTER (Spark 3.5)
+  ########################
   spark-master:
     image: apache/spark:3.5.1-python3
     container_name: spark-master
@@ -115,9 +114,9 @@ services:
     volumes:
       - ./spark_jobs:/opt/spark/jobs
 
-########################
-# SPARK WORKER
-########################
+  ########################
+  # SPARK WORKER
+  ########################
   spark-worker:
     image: apache/spark:3.5.1-python3
     container_name: spark-worker
@@ -130,9 +129,9 @@ services:
     volumes:
       - ./spark_jobs:/opt/spark/jobs
 
-########################
-# MONGODB
-########################
+  ########################
+  # MONGODB
+  ########################
   mongodb:
     image: mongo:6
     container_name: mongodb
@@ -141,9 +140,9 @@ services:
     volumes:
       - mongodb_data:/data/db
 
-########################
-# PROMETHEUS
-########################
+  ########################
+  # PROMETHEUS
+  ########################
   prometheus:
     image: prom/prometheus:v2.48.1
     container_name: prometheus
@@ -152,9 +151,9 @@ services:
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
 
-########################
-# GRAFANA
-########################
+  ########################
+  # GRAFANA
+  ########################
   grafana:
     image: grafana/grafana:10.2.3
     container_name: grafana
