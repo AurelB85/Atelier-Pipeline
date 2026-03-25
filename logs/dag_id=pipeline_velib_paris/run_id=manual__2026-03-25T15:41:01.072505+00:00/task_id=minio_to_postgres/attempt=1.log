@@ -1,0 +1,17 @@
+[2026-03-25T15:41:03.514+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: pipeline_velib_paris.minio_to_postgres manual__2026-03-25T15:41:01.072505+00:00 [queued]>
+[2026-03-25T15:41:03.520+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: pipeline_velib_paris.minio_to_postgres manual__2026-03-25T15:41:01.072505+00:00 [queued]>
+[2026-03-25T15:41:03.520+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 1
+[2026-03-25T15:41:03.529+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): minio_to_postgres> on 2026-03-25 15:41:01.072505+00:00
+[2026-03-25T15:41:03.534+0000] {standard_task_runner.py:57} INFO - Started process 1015 to run task
+[2026-03-25T15:41:03.536+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'pipeline_velib_paris', 'minio_to_postgres', 'manual__2026-03-25T15:41:01.072505+00:00', '--job-id', '49', '--raw', '--subdir', 'DAGS_FOLDER/velib_pipeline.py', '--cfg-path', '/tmp/tmp6xl361uy']
+[2026-03-25T15:41:03.539+0000] {standard_task_runner.py:85} INFO - Job 49: Subtask minio_to_postgres
+[2026-03-25T15:41:03.572+0000] {task_command.py:416} INFO - Running <TaskInstance: pipeline_velib_paris.minio_to_postgres manual__2026-03-25T15:41:01.072505+00:00 [running]> on host 947b344b5bac
+[2026-03-25T15:41:03.630+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='pipeline_velib_paris' AIRFLOW_CTX_TASK_ID='minio_to_postgres' AIRFLOW_CTX_EXECUTION_DATE='2026-03-25T15:41:01.072505+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-25T15:41:01.072505+00:00'
+[2026-03-25T15:41:03.631+0000] {logging_mixin.py:154} INFO - --- Début du traitement ETL : MinIO vers Postgres ---
+[2026-03-25T15:41:03.642+0000] {logging_mixin.py:154} INFO - Fichier source détecté : raw/velib_20260325_154102.json
+[2026-03-25T15:41:03.652+0000] {logging_mixin.py:154} INFO - Nombre de stations trouvées dans le JSON : 1510
+[2026-03-25T15:41:03.848+0000] {logging_mixin.py:154} INFO - Succès : 1510 stations mises à jour dans Postgres.
+[2026-03-25T15:41:03.849+0000] {python.py:194} INFO - Done. Returned value was: None
+[2026-03-25T15:41:03.857+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=pipeline_velib_paris, task_id=minio_to_postgres, execution_date=20260325T154101, start_date=20260325T154103, end_date=20260325T154103
+[2026-03-25T15:41:03.880+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-03-25T15:41:03.893+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
